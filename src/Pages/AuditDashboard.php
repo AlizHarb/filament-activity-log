@@ -3,6 +3,7 @@
 namespace AlizHarb\ActivityLog\Pages;
 
 use AlizHarb\ActivityLog\ActivityLogPlugin;
+use AlizHarb\ActivityLog\Resources\ActivityLogs\ActivityLogResource;
 use AlizHarb\ActivityLog\Widgets\ActivityChartWidget;
 use AlizHarb\ActivityLog\Widgets\ActivityHeatmapWidget;
 use AlizHarb\ActivityLog\Widgets\ActivityStatsWidget;
@@ -52,6 +53,12 @@ class AuditDashboard extends Page
         } catch (\Throwable $e) {
             return config('filament-activity-log.dashboard.enabled', false);
         }
+    }
+
+    public static function canAccess(): bool
+    {
+        // Use the same authorization as the main resource
+        return ActivityLogResource::canViewAny();
     }
 
     protected function getHeaderWidgets(): array

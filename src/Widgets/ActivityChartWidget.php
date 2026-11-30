@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AlizHarb\ActivityLog\Widgets;
 
+use AlizHarb\ActivityLog\Resources\ActivityLogs\ActivityLogResource;
 use AlizHarb\ActivityLog\Support\ActivityCache;
 use AlizHarb\ActivityLog\Support\ActivityQuery;
 use Carbon\Carbon;
@@ -67,7 +68,8 @@ class ActivityChartWidget extends ChartWidget
     /**
      * Determine if the widget can be viewed.
      *
-     * Checks if widgets are enabled globally and if this specific widget is enabled.
+     * Checks if widgets are enabled globally, if this specific widget is enabled,
+     * and if the user may view the activity log.
      *
      * @return bool True if the widget should be displayed
      */
@@ -81,7 +83,7 @@ class ActivityChartWidget extends ChartWidget
             return false;
         }
 
-        return true;
+        return ActivityLogResource::canViewAny();
     }
 
     /**

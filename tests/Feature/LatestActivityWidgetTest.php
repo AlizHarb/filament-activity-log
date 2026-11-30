@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use AlizHarb\ActivityLog\Tests\Fixtures\User;
 use AlizHarb\ActivityLog\Widgets\LatestActivityWidget;
 
 describe('LatestActivityWidget', function () {
@@ -32,6 +33,12 @@ describe('LatestActivityWidget', function () {
     });
 
     it('can view when widgets enabled', function () {
+        $this->actingAs(User::create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => bcrypt('password'),
+        ]));
+
         config()->set('filament-activity-log.widgets.enabled', true);
         config()->set('filament-activity-log.widgets.latest_activity.enabled', true);
 
