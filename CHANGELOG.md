@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - Activity log and user activity screens now use the configured `events` list for labels, icons, colors, and filter options.
+- Dashboard widgets and `AuditDashboard` now apply the activity log authorization (`permissions` and `custom_authorization`), the same check as the activity log resource. Widgets are hidden when no user is logged in.
 
 ## [2.0.0] - 2026-08-15
 
