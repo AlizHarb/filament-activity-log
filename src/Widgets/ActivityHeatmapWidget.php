@@ -2,6 +2,7 @@
 
 namespace AlizHarb\ActivityLog\Widgets;
 
+use AlizHarb\ActivityLog\Resources\ActivityLogs\ActivityLogResource;
 use AlizHarb\ActivityLog\Support\ActivityCache;
 use AlizHarb\ActivityLog\Support\ActivityQuery;
 use Filament\Widgets\Widget;
@@ -13,6 +14,14 @@ class ActivityHeatmapWidget extends Widget
     protected string $view = 'filament-activity-log::widgets.activity-heatmap';
 
     protected int $days = 365;
+
+    /**
+     * Only users who may view the activity log see its heatmap.
+     */
+    public static function canView(): bool
+    {
+        return ActivityLogResource::canViewAny();
+    }
 
     /**
      * @return array{data: array<string, int>, max: int}

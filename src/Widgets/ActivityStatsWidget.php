@@ -2,6 +2,7 @@
 
 namespace AlizHarb\ActivityLog\Widgets;
 
+use AlizHarb\ActivityLog\Resources\ActivityLogs\ActivityLogResource;
 use AlizHarb\ActivityLog\Support\ActivityCache;
 use AlizHarb\ActivityLog\Support\ActivityLogTitle;
 use AlizHarb\ActivityLog\Support\ActivityQuery;
@@ -14,6 +15,14 @@ use Spatie\Activitylog\Models\Activity;
 
 class ActivityStatsWidget extends BaseWidget
 {
+    /**
+     * Only users who may view the activity log see its statistics.
+     */
+    public static function canView(): bool
+    {
+        return ActivityLogResource::canViewAny();
+    }
+
     /**
      * Get the polling interval for auto-refresh.
      *
